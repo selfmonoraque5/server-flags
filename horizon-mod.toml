@@ -1,6 +1,6 @@
 id = "server_flags"
 name = "Server Flags"
-version = "2.0.11"
+version = "2.1.0"
 description = "A flag beside each server in the Multiplayer list for the country it's hosted in. Looks servers up at api.country.is."
 authors = ["selfmonoraque5"]
 license = "MIT"
@@ -16,15 +16,3 @@ capabilities = ["registries"]
 game = "26.3"
 horizon = "11cd4438f756aa5ed1fb90802dfde0cf7a9e38be"
 mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
-
-# The mod API doesn't show a mod the server list, so the mod patches the
-# game's own `draw_title_screen_with_post_hook`, which a later Horizon may change.
-[[native.mixin]]
-id = "draw"
-kind = "HEAD"
-target = "horizon_client::game::screen_backgrounds::Game<'_>::draw_title_screen_with_post_hook"
-helper = "src/mixins/draw.rs"
-bindings = [
-  { name = "game", ty = "&Game<'_>", value = "self" },
-  { name = "batch", ty = "&mut HudBatch", value = "&mut *batch" },
-]

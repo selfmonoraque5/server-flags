@@ -79,9 +79,8 @@ A blocked or unresolved lookup is tried again a minute later, three times at mos
 
 ## Install
 
-Made for Horizon **Nightly 2026-12-06 · 11cd443**.
-It patches the game, so it builds only on that exact Horizon build: if the launcher lists it as
-**Left out**, switch your instance to that Nightly, or wait for the version made for yours.
+Since 2.1.0 it uses only Horizon's mod API (no game patches), first built for **Nightly 2026-12-06 · 11cd443**. It
+carries over to later Nightlies by itself while the API items it uses stay the same.
 
 From GitHub:
 
@@ -101,20 +100,17 @@ settings files aren't read.
 
 ## Compatibility
 
-The mod API doesn't show a mod the server list, so besides its hooks (`register`, `setting_changed`,
-`client_tick_post` for the settings) the mod patches one game function (`[[native.mixin]]` in `horizon-mod.toml`):
-a HEAD on `game/interface/screen_backgrounds.rs` `draw_title_screen_with_post_hook`, where it reads the server list
-and draws the flags (`src/mixins/draw.rs`). It works on the Horizon build it is made for; a later Horizon that
-changes that function or the server list's layout needs an update.
+Since 2.1.0 the mod uses only Horizon's mod API, no game patches: `server_list_row_decorations` hands it each
+visible saved server's row on the Multiplayer screen (its name, address and place), where it draws the flag and
+adds the hover line; `register`, `setting_changed` and `client_tick_post` keep the settings.
 
 ## How it works
 
 | File | What it is |
 |---|---|
-| `horizon-mod.toml` | The manifest: id, version, the Horizon build it is made for, and the game patch |
-| `src/lib.rs` | The hooks: the settings page and its values |
+| `horizon-mod.toml` | The manifest: id, version and the Horizon build it was made for |
+| `src/lib.rs` | The hooks: the settings page and its values, and the flags on the server list's rows |
 | `src/flags.rs` | Settings, addresses, the lookup, the flags and country names, with their tests |
-| `src/mixins/draw.rs` | The game patch: the flags on the server list |
 | `assets/server_flags/lang/en_us.json` | The settings page's text |
 
 ```sh

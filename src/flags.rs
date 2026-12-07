@@ -155,27 +155,9 @@ pub fn current() -> Settings {
     s
 }
 
-/// The server list as Horizon lays it out (`multiplayer.rs`,
-/// `ServerSelectionList`): its header and footer, and rows 305 wide and 36 high.
-const HEADER: f32 = 33.0;
-const FOOTER: f32 = 60.0;
-pub const ROW_WIDTH: f32 = 305.0;
-pub const ROW_HEIGHT: f32 = 36.0;
-
-/// The list's top and bottom and its rows' left edge (`getRowLeft`), on a
-/// screen `w` by `h` GUI pixels.
-pub fn list_area(w: f32, h: f32) -> (f32, f32, f32) {
-    (HEADER, h - FOOTER, (w / 2.0).floor() - (ROW_WIDTH / 2.0).floor())
-}
-
-/// The list's content height (`contentHeight`): the rows and 4 pixels of padding.
-pub fn content_height(servers: usize, lan: usize) -> f32 {
-    (servers + 1 + lan) as f32 * ROW_HEIGHT + 4.0
-}
-
-/// A colour as the HUD takes it.
-pub fn rgba(r: u8, g: u8, b: u8, a: u8) -> u32 {
-    u32::from_le_bytes([r, g, b, a])
+/// A colour as the mod API's drawing takes it: `0xAARRGGBB`.
+pub fn argb(r: u8, g: u8, b: u8, a: u8) -> u32 {
+    u32::from_be_bytes([a, r, g, b])
 }
 
 // --------------------------------------------------------------- addresses
@@ -1162,10 +1144,8 @@ _minecraft._tcp.sagang.fun	service = 0 0 25570 sagang.gamehosting.cl.
     }
 
     #[test]
-    fn the_list_is_laid_out_as_horizon_lays_it() {
-        let (top, bottom, left) = list_area(427.0, 240.0);
-        assert_eq!((top, bottom, left), (33.0, 180.0, 61.0));
-        assert_eq!(content_height(2, 1), 4.0 * 36.0 + 4.0);
+    fn colours_are_argb() {
+        assert_eq!(argb(0x12, 0x34, 0x56, 0x78), 0x7812_3456);
     }
 
     #[test]
